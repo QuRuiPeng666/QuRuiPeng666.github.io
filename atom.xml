@@ -6,7 +6,7 @@
   <link href="http://quruipeng666.github.io/atom.xml" rel="self"/>
   
   <link href="http://quruipeng666.github.io/"/>
-  <updated>2024-08-09T10:54:17.001Z</updated>
+  <updated>2026-12-27T11:35:00.000Z</updated>
   <id>http://quruipeng666.github.io/</id>
   
   <author>
@@ -15,6 +15,53 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>AI 速通教程升级：24 章 + 3 篇扩展 + 309 问题库</title>
+    <link href="http://quruipeng666.github.io/2026/12/27/AI%E9%80%9F%E9%80%9A%E6%95%99%E7%A8%8B%E5%8D%87%E7%BA%A7/"/>
+    <id>http://quruipeng666.github.io/2026/12/27/AI%E9%80%9F%E9%80%9A%E6%95%99%E7%A8%8B%E5%8D%87%E7%BA%A7/</id>
+    <published>2026-12-27T11:35:00.000Z</published>
+    <updated>2026-12-27T11:35:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<p><strong>AI 速通教程已根据市场反馈和真实面试题全面重写升级，新版为 24 章 + 3 篇扩展内容 + 309 问题库，旧版保留供复习，不同情况的人按建议选择版本。</strong></p><span id="more"></span><p>重点如下：</p><h2 id="一、升级背景"><a href="#一、升级背景" class="headerlink" title="一、升级背景"></a>一、升级背景</h2><p>教程持续跟随市场反馈和面试题迭代，最近几个月根据面试高频追问内容，从头重写并大幅扩充。</p><h2 id="二、新版升级内容"><a href="#二、新版升级内容" class="headerlink" title="二、新版升级内容"></a>二、新版升级内容</h2><ul><li>从旧版 11 章 + 120 问，扩充到 <strong>24 章 + 3 篇扩展内容</strong>。</li><li>新增面试必问模块：Text2SQL、记忆与上下文工程、MCP &#x2F; A2A 与 Skills、Agent 生产实践、AI 编程工具原理（Claude Code &#x2F; Cursor）与工程实践。</li><li>框架部分梳理为两条路线：Java（LangChain4j、Spring AI 1.x &#x2F; 2.0、LangGraph4j）和 Python（LangChain、LangGraph）。</li><li>新增 100 张手绘示意图、20 篇核心内容配章后自测题、每章末尾”面试这样答”，以及全面升级的《面试通关 309 问》题库。</li></ul><h2 id="三、旧版处理"><a href="#三、旧版处理" class="headerlink" title="三、旧版处理"></a>三、旧版处理</h2><p>旧版原样保留在知识库”旧版教程”目录，方便已学完旧版、笔记和进度都在旧版、且急着找工作的同学快速复习，不用临时切换。</p><h2 id="四、不同人群的选择建议"><a href="#四、不同人群的选择建议" class="headerlink" title="四、不同人群的选择建议"></a>四、不同人群的选择建议</h2><ul><li><strong>新同学 &#x2F; 刚起步</strong>：直接看新版，不用看旧版。</li><li><strong>学过旧版、时间充裕</strong>：建议过一遍新版；想先抓重点，优先补旧版没有的新章（Text2SQL、记忆与上下文工程、MCP &#x2F; A2A 与 Skills、Spring AI 2.0、LangGraph &#x2F; LangGraph4j 进阶、Agent 生产实践、AI 编程两章）。</li><li><strong>学过旧版、马上要面试</strong>：正文按旧版快速回忆，面试题直接背新版《面试通关 309 问》，遇到不熟的题再回头翻新版对应章节。</li><li>拿不准看哪版，可以直接问。</li></ul>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;&lt;strong&gt;AI 速通教程已根据市场反馈和真实面试题全面重写升级，新版为 24 章 + 3 篇扩展内容 + 309 问题库，旧版保留供复习，不同情况的人按建议选择版本。&lt;/strong&gt;&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="AI" scheme="http://quruipeng666.github.io/categories/AI/"/>
+    
+    
+    <category term="AI" scheme="http://quruipeng666.github.io/tags/AI/"/>
+    
+    <category term="大模型" scheme="http://quruipeng666.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
+    
+    <category term="Agent" scheme="http://quruipeng666.github.io/tags/Agent/"/>
+    
+    <category term="面试" scheme="http://quruipeng666.github.io/tags/%E9%9D%A2%E8%AF%95/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Lua面试知识</title>
+    <link href="http://quruipeng666.github.io/2024/08/10/Lua%E9%9D%A2%E8%AF%95%E7%9F%A5%E8%AF%86/"/>
+    <id>http://quruipeng666.github.io/2024/08/10/Lua%E9%9D%A2%E8%AF%95%E7%9F%A5%E8%AF%86/</id>
+    <published>2024-08-10T09:22:09.000Z</published>
+    <updated>2024-08-16T14:14:00.185Z</updated>
+    
+    <content type="html"><![CDATA[<h2 id="Lua面试知识"><a href="#Lua面试知识" class="headerlink" title="Lua面试知识"></a>Lua面试知识</h2><h3 id="table"><a href="#table" class="headerlink" title="table"></a>table</h3><p>1.基本原理</p><p>2.非空判断</p><p>3.获取元素长度</p><p>4.遍历-pairs，ipairs</p><h3 id="元表"><a href="#元表" class="headerlink" title="元表"></a>元表</h3><p>1.设置与获取</p><p>2.元方法：__index，__newindex，__add，__call，__tostring，点调用和冒号调用</p><h3 id="闭包"><a href="#闭包" class="headerlink" title="闭包"></a>闭包</h3><p>function 方法，函数</p><p>function 可以视为变量，可以当作参数，允许匿名定义</p><p>function（param）<body> end 函数的构造式</p><p>允许 运行期创建，第一类值（不是提前预先编译好的，而是运行到那才创建的）</p><p>语法域 词法定界：一个函数可以嵌套在另一个函数中，内部函数可以访问外部函数的局部变量。</p><p>闭包的概念和理解：lua在编译一个函数的时候，会生成一个原型prototype。其中包含了函数体对应的虚拟机指令，函数体中的常量值，和一些调试信息。在运行的时候，当lua执行function（param）<body> end，会创建一个新的数据对象，对象中包含了相应函数原型的引用以及一个数组（包含了所有upvalue引用，upvalue非全局变量），这个数据对象称为闭包。</p><p>闭包的作用：1.高阶函数的参数：table.sort（t，function（t1，t2）return t1.param &gt; t2.param end）。2.重写（类似于C#面向对象的重写） io.open  –案例   local oldOpen&#x3D;io.open    local accessOk &#x3D; function（filename，mode）–检查文件 校验文件方法 end  io.open &#x3D; function（filename，mode） if accessOk（filename，mode）then return oldOpen（filename，mode） else return nil，”校验失败” end end。</p><p>3.实现迭代器：function values(t) local i &#x3D; 0 return function() i &#x3D; i + 1 return t[i] end end t&#x3D;{9,8,7,6,5,4} iter &#x3D; values(t) print(iter()) print(iter()) print(iter()) print(iter())</p><h3 id="lua的数据类型"><a href="#lua的数据类型" class="headerlink" title="lua的数据类型"></a>lua的数据类型</h3><p>table 表，function 函数，nil，boolean，number 整数 浮点数，string 字符串，userdata C语言里面有一些类型在lua中不存在，thread 线程。</p><h3 id="C和lua的互相调用"><a href="#C和lua的互相调用" class="headerlink" title="C和lua的互相调用"></a>C和lua的互相调用</h3><p>lua语言本身，lua语言是用C语言开发的，C语言和lua可以直接 通讯。提供一系列的调用接口，让C与Lua互相调用。</p><p>C#调用C，C语言调用Lua（Lua的虚拟栈，从底到顶索引1，2，…，n，从顶到底-1，-2，…，-n）。</p><p>XLua插件，封装了一层C#调用C语言的接口。</p><h3 id="lua与Unity的GC"><a href="#lua与Unity的GC" class="headerlink" title="lua与Unity的GC"></a>lua与Unity的GC</h3><h3 id="热更新机制"><a href="#热更新机制" class="headerlink" title="热更新机制"></a>热更新机制</h3><h3 id="lua协程"><a href="#lua协程" class="headerlink" title="lua协程"></a>lua协程</h3><h3 id="模块与包"><a href="#模块与包" class="headerlink" title="模块与包"></a>模块与包</h3>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h2 id=&quot;Lua面试知识&quot;&gt;&lt;a href=&quot;#Lua面试知识&quot; class=&quot;headerlink&quot; title=&quot;Lua面试知识&quot;&gt;&lt;/a&gt;Lua面试知识&lt;/h2&gt;&lt;h3 id=&quot;table&quot;&gt;&lt;a href=&quot;#table&quot; class=&quot;headerlink&quot; ti</summary>
+      
+    
+    
+    
+    
+  </entry>
   
   <entry>
     <title>面试知识02</title>
@@ -374,48 +421,6 @@
       
       
     <summary type="html">&lt;h2 id=&quot;创建新项目&quot;&gt;&lt;a href=&quot;#创建新项目&quot; class=&quot;headerlink&quot; title=&quot;创建新项目&quot;&gt;&lt;/a&gt;创建新项目&lt;/h2&gt;&lt;p&gt;本项目要求Unity引擎 编辑器版本 至少在2021.2.10f1c1以上，创建项目的时候要选中此编辑器版本才可生效</summary>
-      
-    
-    
-    
-    
-  </entry>
-  
-  <entry>
-    <title>第一章.数据结构绪论一一《大话数据结构》</title>
-    <link href="http://quruipeng666.github.io/2024/03/21/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%BB%AA%E8%AE%BA%E4%B8%80%E4%B8%80%E3%80%8A%E5%A4%A7%E8%AF%9D%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E3%80%8B/"/>
-    <id>http://quruipeng666.github.io/2024/03/21/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%BB%AA%E8%AE%BA%E4%B8%80%E4%B8%80%E3%80%8A%E5%A4%A7%E8%AF%9D%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E3%80%8B/</id>
-    <published>2024-03-21T08:35:16.000Z</published>
-    <updated>2024-06-27T04:41:36.389Z</updated>
-    
-    <content type="html"><![CDATA[<h2 id="数据结构绪论"><a href="#数据结构绪论" class="headerlink" title="数据结构绪论"></a>数据结构绪论</h2><p>此为《大话数据结构》书的第一章，数据结构绪论。鄙人正在学习此书中…特此留笔记录</p><h3 id="数据结构"><a href="#数据结构" class="headerlink" title="数据结构"></a>数据结构</h3><p>数据结构，是相互之间存在一种或多种特定关系的数据元素的集合</p><h3 id="为什么要学数据结构？"><a href="#为什么要学数据结构？" class="headerlink" title="为什么要学数据结构？"></a>为什么要学数据结构？</h3><p>更好地去感受编程之美</p><h3 id="数据结构研究什么？"><a href="#数据结构研究什么？" class="headerlink" title="数据结构研究什么？"></a>数据结构研究什么？</h3><p>数据结构是一门研究非数值计算的程序设计问题中的操作对象，以及它们之间的关系和操作等相关问题的学科</p><h3 id="程序设计是什么？"><a href="#程序设计是什么？" class="headerlink" title="程序设计是什么？"></a>程序设计是什么？</h3><p>程序设计&#x3D;数据结构+算法</p><h3 id="数据结构能帮助到程序设计，从而解决问题？"><a href="#数据结构能帮助到程序设计，从而解决问题？" class="headerlink" title="数据结构能帮助到程序设计，从而解决问题？"></a>数据结构能帮助到程序设计，从而解决问题？</h3><p>程序设计的实质是对确定的问题选择一种好的结构，加上设计一种好的算法</p><h2 id="基本概念和术语"><a href="#基本概念和术语" class="headerlink" title="基本概念和术语"></a>基本概念和术语</h2><h3 id="数据"><a href="#数据" class="headerlink" title="数据"></a>数据</h3><p>所谓”巧妇难为无米之炊”，计算机再强大，也得有“米”下锅才能干活，否则就是板砖。这个“米”就是数据。</p><p>数据，是描述客观事物的符号，是计算机中可操作的对象，是能被计算机识别，并输入给计算机处理的符号集合。</p><p>数据不仅仅包括整型，实型等数值类型，还包括字符及声音，图像，视频等非数值类型</p><p>数据其实就是符号，符号，必须具备两个前提：1.可以输入到计算机中  2.能被计算机程序处理</p><p>对于整型，实型等数值类型，可以进行数值运算</p><p>对于字符数据类型，就需要进行非数值的处理。而声音，图像，视频等其实是可以通过编码的手段变成字符数据来处理的</p><h3 id="数据元素"><a href="#数据元素" class="headerlink" title="数据元素"></a>数据元素</h3><p>数据元素，是组成数据的，有一定意义的基本单位，在计算机中通常作为整体处理。也被称为记录</p><p>在人类中，人是数据元素。畜类中，牛，马，羊，鸡，猪，狗等动物是畜类的数据元素</p><h3 id="数据项"><a href="#数据项" class="headerlink" title="数据项"></a>数据项</h3><p>一个数据元素可以由若干个数据项组成。数据项是数据不可分割的最小单位</p><p>人这个数据元素，可以有眼，耳，鼻，嘴，手，脚数据项，也可以有姓名，年龄，性别，地址，电话等数据项。具体有哪些数据项，视系统决定。</p><p>数据项是数据的最小单位，但真正讨论电影时，讨论的是电影里的角色这样的数据元素，所以数据元素才是数据结构中建立数据模型的着眼点。</p><h3 id="数据对象"><a href="#数据对象" class="headerlink" title="数据对象"></a>数据对象</h3><p>数据对象，是性质相同的数据元素的集合，是数据的子集</p><p>性质相同怎么理解，人都有姓名，生日，性别等相同的数据项</p><h3 id="数据结构-1"><a href="#数据结构-1" class="headerlink" title="数据结构"></a>数据结构</h3><p>结构，简单理解就是关系，比如分子结构，是说组成分子的原子之间的排列方式。</p><p>严格点说，结构是指各个组成部分相互搭配和排列的方式。</p><p>在现实世界中，不同数据元素之间不是独立的，而是存在特定的关系，我们将这些关系称为结构</p><p>数据结构，是相互之间存在一种或多种特定关系的数据元素的集合</p><p>为编写一个“好”的程序，必须分析待处理对象的特性及各处理对象之间存在的关系</p><h2 id="按照视点的不同，分为逻辑结构和物理结构"><a href="#按照视点的不同，分为逻辑结构和物理结构" class="headerlink" title="按照视点的不同，分为逻辑结构和物理结构"></a>按照视点的不同，分为逻辑结构和物理结构</h2><h3 id="逻辑结构"><a href="#逻辑结构" class="headerlink" title="逻辑结构"></a>逻辑结构</h3><p>逻辑结构，是指数据对象中数据元素之间的相互关系</p><p>逻辑结构分为四种：</p><p>1.集合结构</p><p>集合结构中的数据元素除了同属于一个集合外，它们之间没有其他关系。类似数学中的集合</p><p>2.线性结构</p><p>线性结构中的数据元素之间是一对一的关系。</p><hr><p>1-2-3-4-5**<br>**********|**<br>********<strong>6</strong><br>**********|**<br>***<strong>9-8-7</strong></p><hr><p>3.树形结构</p><p>树形结构中的数据元素之间存在一种一对多的层次关系</p><hr><p><em><strong><strong><strong><strong><strong>A</strong></strong></strong></strong></strong></em>**</p><hr><p><em><strong><em><strong>B</strong></em>C</strong></em>D*********</p><hr><p><strong>E****F</strong>G<em><strong><em>H</em>I</strong>J**</em></p><hr><p>4.图形结构</p><p>图形结构的数据元素是多对多的关系</p><p>———————————————————————<br>|      |    1  |    2  |   3  |   4  |   5  |   6  |   7  |   8  |   9     |<br>|——————————————————————|<br>| 1   |        |   √  |   √  |       |       |       |       |       |          |<br>| 2   |    √  |       |       |    √ |   √  |       |      |    √ |          |<br>| 3   |    √  |       |       |       |    √  |  √  |      |        |         |<br>| 4   |        |   √  |       |       |        |       |      |    √ |   √    |<br>| 5   |        |   √  |   √  |       |        |       |  √  |       |   √    |<br>| 6   |        |       |   √  |        |       |       |  √  |       |   √    |<br>| 7   |        |       |        |       |   √  |  √   |      |       |   √    |<br>| 8   |        |   √  |        |   √ |        |       |      |       |    √   |<br>| 9   |        |       |        |   √  |   √  |  √   |  √  |   √ |         |<br>———————————————————————</p><p>我们再用示意图表示数据的逻辑结构时，要注意两点：</p><p>1.将每一个数据元素看作一个结点，用圆圈表示</p><p>2.元素之间的逻辑关系用结点之间的连线表示，如果这个关系是有方向的，那么用带箭头的连线表示</p><p>逻辑结构是针对具体问题的，是为了解决某个问题，在对问题理解的基础上，选择一个合适的数据结构表示数据元素之间的逻辑关系</p><h3 id="物理结构"><a href="#物理结构" class="headerlink" title="物理结构"></a>物理结构</h3><p>物理结构，也叫存储结构。是指数据的逻辑结构在计算机中的存储形式。</p><p>数据的存储结构应正确地反映数据元素之间的逻辑关系</p><p>数据元素的存储结构形式有两种：顺序存储和链式存储</p><p>1.顺序存储结构</p><p>顺序存储结构，是把数据元素存放在地址连续的存储单元里，其数据间的逻辑关系和物理关系是一致的</p><p>都按顺序排好，每个占一小段空间。数组就是这样的顺序存储结构。当建立一个9个整型数据的数组时，计算机就在内存中找了空地，按照一个整形所占位置大小乘9，开辟一段连续的空间，第一个数组数据第一个位置，第二个数据第二个位置，顺序依次排</p><p>2.链式存储结构</p><p>面对时常要变化的结构，顺序存储并不科学，因为总有插入，总有离开</p><p>链式存储结构，是把数据元素存放在任意的存储单元里，这组存储单元可以是连续的，也可以是不连续的</p><p>数据元素的存储关系并不能反映其逻辑关系，因此需要用一个指针存放数据元素的地址，通过地址就能找到相关联数据元素的位置</p><h2 id="一些理解"><a href="#一些理解" class="headerlink" title="一些理解"></a>一些理解</h2><p>逻辑结构是面向问题的，物理结构是面向计算机的，其基本目标是将数据及其逻辑关系存储到计算机的内存中</p><h2 id="抽象数据类型"><a href="#抽象数据类型" class="headerlink" title="抽象数据类型"></a>抽象数据类型</h2><h3 id="数据类型"><a href="#数据类型" class="headerlink" title="数据类型"></a>数据类型</h3><p>数据类型，是指一组性质相同的值的集合及定义在此集合上的一些操作的总称</p><p>在C语言中，按照取值的不同，数据类型分为两类：</p><p>1.原子类型：不可以再分解的基本类型，包括整型，实型，字符型</p><p>2.结构类型：由若干个类型组合而成，是可以再分解的。比如，整型数组是由若干整型数据组成的</p><h3 id="抽象"><a href="#抽象" class="headerlink" title="抽象"></a>抽象</h3><p>抽象，是指抽取出事物具有的普遍性的本质。它是抽出问题的特征而忽略非本质的细节，是对具体事物的一个概括。抽象是一种思考问题的方式，它隐藏了繁杂的细节，只保留实现目标所必需的信息</p><h3 id="抽象数据类型-1"><a href="#抽象数据类型-1" class="headerlink" title="抽象数据类型"></a>抽象数据类型</h3><p>抽象数据类型，是指一个数学模型及定义在该模型上的一组操作</p><p>“抽象”的意义在于数据类型的数学抽象特性</p><p>一个抽象数据类型定义了，一个数据对象，数据对象中各数据元素之间的关系及对数据元素的操作</p><p>事实上，抽象数据类型体现了程序设计中问题分解，抽象和信息隐藏的特性。抽象数据类型把实际生活中的问题分解为多个规模小且容易处理的问题，然后建立一个计算机能处理的数据模型，并把每个功能模块的实现细节作为一个独立的单元，从而使具体实现过程隐藏起来。</p><h3 id="描述抽象数据类型的标准格式"><a href="#描述抽象数据类型的标准格式" class="headerlink" title="描述抽象数据类型的标准格式"></a>描述抽象数据类型的标准格式</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ADT 抽象数据类型名</span><br><span class="line">Data</span><br><span class="line">数据元素之间逻辑关系的定义</span><br><span class="line">Operation</span><br><span class="line">操作1</span><br><span class="line">初始条件</span><br><span class="line">操作结果描述</span><br><span class="line">操作2</span><br><span class="line">......</span><br><span class="line">操作n</span><br><span class="line">......</span><br><span class="line">endADT</span><br></pre></td></tr></table></figure><h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>数据，数据对象   有若干个数据元素    有若干个数据项</p><p>数据结构，是相互之间存在一种或多种特定关系的数据元素的集合</p><p>逻辑结构，分为集合结构，线性结构，树形结构，图形结构</p><p>物理结构，分为顺序存储结构，链式存储结构</p><p>抽象数据类型及其描述方法</p>]]></content>
-    
-    
-      
-      
-    <summary type="html">&lt;h2 id=&quot;数据结构绪论&quot;&gt;&lt;a href=&quot;#数据结构绪论&quot; class=&quot;headerlink&quot; title=&quot;数据结构绪论&quot;&gt;&lt;/a&gt;数据结构绪论&lt;/h2&gt;&lt;p&gt;此为《大话数据结构》书的第一章，数据结构绪论。鄙人正在学习此书中…特此留笔记录&lt;/p&gt;
-&lt;h3 id=&quot;数据</summary>
-      
-    
-    
-    
-    
-  </entry>
-  
-  <entry>
-    <title>实现队列</title>
-    <link href="http://quruipeng666.github.io/2024/03/20/%E5%AE%9E%E7%8E%B0%E9%98%9F%E5%88%97/"/>
-    <id>http://quruipeng666.github.io/2024/03/20/%E5%AE%9E%E7%8E%B0%E9%98%9F%E5%88%97/</id>
-    <published>2024-03-20T13:47:51.000Z</published>
-    <updated>2024-03-20T14:12:24.000Z</updated>
-    
-    <content type="html"><![CDATA[<h2 id="队列的实现"><a href="#队列的实现" class="headerlink" title="队列的实现"></a>队列的实现</h2><p>主要使用链表实现。这是简单的实现，其他的Clear,Contains等等方法自己实践</p><h3 id="Unity中用VS编译脚本代码实现"><a href="#Unity中用VS编译脚本代码实现" class="headerlink" title="Unity中用VS编译脚本代码实现"></a>Unity中用VS编译脚本代码实现</h3><figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">using</span> System.Collections;</span><br><span class="line"><span class="keyword">using</span> System.Collections.Generic;</span><br><span class="line"><span class="keyword">using</span> UnityEngine;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> 实现队列 : <span class="title">MonoBehaviour</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="keyword">class</span> <span class="title">MyQueue</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="comment">//定义队中元素的数据结构</span></span><br><span class="line"><span class="keyword">class</span> <span class="title">QueueData</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="comment">//队中元素的值</span></span><br><span class="line"><span class="keyword">public</span> QueueData nextItem;</span><br><span class="line"><span class="comment">//队中元素类型</span></span><br><span class="line"><span class="keyword">public</span> <span class="built_in">object</span> topData;</span><br><span class="line"></span><br><span class="line"><span class="comment">//构造函数，一般作用是让参数传进来给这个定义数据结构的变量赋值</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="title">QueueData</span>(<span class="params">QueueData last, <span class="built_in">object</span> data</span>)</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="comment">//上一个进的元素（先出队）的下一个元素是当前新进的元素</span></span><br><span class="line">last.nextItem = <span class="keyword">this</span>;</span><br><span class="line"><span class="keyword">this</span>.topData = data;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//重构</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="title">QueueData</span>(<span class="params"><span class="built_in">object</span> data</span>)</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="keyword">this</span>.topData = data;</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//定义队首元素</span></span><br><span class="line">QueueData top;</span><br><span class="line"><span class="comment">//当前定义的上一个元素</span></span><br><span class="line">QueueData lastData;</span><br><span class="line"></span><br><span class="line"><span class="comment">//入队Enqueue方法</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">Enqueue</span>(<span class="params"><span class="built_in">object</span> data</span>)</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="comment">//判断当前是第一个入队的元素</span></span><br><span class="line"><span class="keyword">if</span>(top == <span class="literal">null</span>)</span><br><span class="line">&#123;</span><br><span class="line"><span class="comment">//队首,更新</span></span><br><span class="line">top = <span class="keyword">new</span> QueueData(data);</span><br><span class="line"><span class="comment">//把队首赋值给当前定义的上一个元素</span></span><br><span class="line">lastData = top;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//不是第一个入队的元素，不再是队首元素</span></span><br><span class="line"><span class="keyword">else</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="comment">//每一次新进的元素都会更新lastData</span></span><br><span class="line">lastData = <span class="keyword">new</span> QueueData(top, data);</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">//出队Dequeue方法，注意没参数，返回object型</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="built_in">object</span> <span class="title">Dequeue</span>()</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="comment">//队首元素的值，用来出队的</span></span><br><span class="line"><span class="built_in">object</span> rsl = top.topData;</span><br><span class="line"><span class="comment">//入队的地方记录了nextItem，它的下一个item就自然变成了下一个要出的元素，就把它放在队首了</span></span><br><span class="line">top = top.nextItem;</span><br><span class="line"><span class="keyword">return</span> rsl;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//简单使用下</span></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">Start</span>()</span></span><br><span class="line">&#123;</span><br><span class="line"><span class="comment">//定义初始化</span></span><br><span class="line">MyQueue mq = <span class="keyword">new</span> MyQueue();</span><br><span class="line"></span><br><span class="line"><span class="comment">//入队</span></span><br><span class="line">mq.Enqueue(<span class="number">1</span>);</span><br><span class="line">mq.Enqueue(<span class="number">2</span>);</span><br><span class="line">mq.Enqueue(<span class="number">3</span>);</span><br><span class="line">mq.Enqueue(<span class="number">4</span>);</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment">//出队并打印</span></span><br><span class="line">Debug.Log(mq.Dequeue());   <span class="comment">//1</span></span><br><span class="line">Debug.Log(mq.Dequeue());   <span class="comment">//2</span></span><br><span class="line">Debug.Log(mq.Dequeue());   <span class="comment">//3</span></span><br><span class="line">Debug.Log(mq.Dequeue());   <span class="comment">//4</span></span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>]]></content>
-    
-    
-      
-      
-    <summary type="html">&lt;h2 id=&quot;队列的实现&quot;&gt;&lt;a href=&quot;#队列的实现&quot; class=&quot;headerlink&quot; title=&quot;队列的实现&quot;&gt;&lt;/a&gt;队列的实现&lt;/h2&gt;&lt;p&gt;主要使用链表实现。这是简单的实现，其他的Clear,Contains等等方法自己实践&lt;/p&gt;
-&lt;h3 id=&quot;Uni</summary>
       
     
     
