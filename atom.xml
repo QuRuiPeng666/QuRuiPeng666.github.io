@@ -6,7 +6,7 @@
   <link href="http://quruipeng666.github.io/atom.xml" rel="self"/>
   
   <link href="http://quruipeng666.github.io/"/>
-  <updated>2026-12-27T12:25:20.000Z</updated>
+  <updated>2026-12-27T12:26:22.000Z</updated>
   <id>http://quruipeng666.github.io/</id>
   
   <author>
@@ -21,7 +21,7 @@
     <link href="http://quruipeng666.github.io/2026/12/27/AI%E9%80%9F%E9%80%9A%E6%95%99%E7%A8%8B%E5%8D%87%E7%BA%A7/"/>
     <id>http://quruipeng666.github.io/2026/12/27/AI%E9%80%9F%E9%80%9A%E6%95%99%E7%A8%8B%E5%8D%87%E7%BA%A7/</id>
     <published>2026-12-27T03:35:00.000Z</published>
-    <updated>2026-12-27T12:25:20.000Z</updated>
+    <updated>2026-12-27T12:26:22.000Z</updated>
     
     <content type="html"><![CDATA[<p><strong>AI 速通教程已根据市场反馈和真实面试题全面重写升级，新版为 24 章 + 3 篇扩展内容 + 309 问题库，旧版保留供复习，不同情况的人按建议选择版本。</strong></p><span id="more"></span><p>重点如下：</p><h2 id="一、升级背景"><a href="#一、升级背景" class="headerlink" title="一、升级背景"></a>一、升级背景</h2><p>教程持续跟随市场反馈和面试题迭代，最近几个月根据面试高频追问内容，从头重写并大幅扩充。</p><h2 id="二、新版升级内容"><a href="#二、新版升级内容" class="headerlink" title="二、新版升级内容"></a>二、新版升级内容</h2><ul><li>从旧版 11 章 + 120 问，扩充到 <strong>24 章 + 3 篇扩展内容</strong>。</li><li>新增面试必问模块：Text2SQL、记忆与上下文工程、MCP &#x2F; A2A 与 Skills、Agent 生产实践、AI 编程工具原理（Claude Code &#x2F; Cursor）与工程实践。</li><li>框架部分梳理为两条路线：Java（LangChain4j、Spring AI 1.x &#x2F; 2.0、LangGraph4j）和 Python（LangChain、LangGraph）。</li><li>新增 100 张手绘示意图、20 篇核心内容配章后自测题、每章末尾“面试这样答”，以及全面升级的《面试通关 309 问》题库。</li></ul><h2 id="三、旧版处理"><a href="#三、旧版处理" class="headerlink" title="三、旧版处理"></a>三、旧版处理</h2><p>旧版原样保留在知识库“旧版教程”目录，方便已学完旧版、笔记和进度都在旧版、且急着找工作的同学快速复习，不用临时切换。</p><h2 id="四、不同人群的选择建议"><a href="#四、不同人群的选择建议" class="headerlink" title="四、不同人群的选择建议"></a>四、不同人群的选择建议</h2><ul><li><strong>新同学 &#x2F; 刚起步</strong>：直接看新版，不用看旧版。</li><li><strong>学过旧版、时间充裕</strong>：建议过一遍新版；想先抓重点，优先补旧版没有的新章（Text2SQL、记忆与上下文工程、MCP &#x2F; A2A 与 Skills、Spring AI 2.0、LangGraph &#x2F; LangGraph4j 进阶、Agent 生产实践、AI 编程两章）。</li><li><strong>学过旧版、马上要面试</strong>：正文按旧版快速回忆，面试题直接背新版《面试通关 309 问》，遇到不熟的题再回头翻新版对应章节。</li><li>拿不准看哪版，可以直接问。</li></ul>]]></content>
     
