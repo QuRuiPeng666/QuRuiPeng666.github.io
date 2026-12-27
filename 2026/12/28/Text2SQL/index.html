@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Text2SQL | GDDA</title><meta name="author" content="GDQLF"><meta name="copyright" content="GDQLF"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="Text2SQL：一句话查数据库，背后要过几道关 前言：前两章把 RAG 从原理讲到了工程化，查的都是文档这类资料。这一章换一类数据源，讲 Text2SQL：用户用一句话提问，系统生成 SQL 去查数据库。单表很简单，难点在表多了以后怎么选对表、补全关联、统一指标口径、拆解复杂问题、出错后自己改，以及怎么防止它把库查坏。 学到什么程度：能讲清多表场景下从选表到生成 SQL 的完整流程，知道语义层和">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Text2SQL">
+<meta property="og:url" content="http://quruipeng666.github.io/2026/12/28/Text2SQL/index.html">
+<meta property="og:site_name" content="GDDA">
+<meta property="og:description" content="Text2SQL：一句话查数据库，背后要过几道关 前言：前两章把 RAG 从原理讲到了工程化，查的都是文档这类资料。这一章换一类数据源，讲 Text2SQL：用户用一句话提问，系统生成 SQL 去查数据库。单表很简单，难点在表多了以后怎么选对表、补全关联、统一指标口径、拆解复杂问题、出错后自己改，以及怎么防止它把库查坏。 学到什么程度：能讲清多表场景下从选表到生成 SQL 的完整流程，知道语义层和">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://quruipeng666.github.io/img/favicon.png">
+<meta property="article:published_time" content="2026-12-27T17:12:32.000Z">
+<meta property="article:modified_time" content="2026-12-27T17:12:32.000Z">
+<meta property="article:author" content="GDQLF">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://quruipeng666.github.io/img/favicon.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://quruipeng666.github.io/2026/12/28/Text2SQL/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  noticeOutdate: {"limitDay":365,"position":"top","messagePrev":"It has been","messageNext":"days since the last update, the content of the article may be outdated."},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: true,
+    post: true
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: GDQLF","link":"链接: ","source":"来源: GDDA","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体中文","cht_to_chs":"你已切换为简体中文","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#2d3035","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: true,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Text2SQL',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: false,
+  postUpdate: '2026-12-28 01:12:32'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.1.1"><link rel="alternate" href="/atom.xml" title="GDDA" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/favicon.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">45</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="GDDA"><img class="site-icon" src="/img/favicon.png"/><span class="site-name">GDDA</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">Text2SQL</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-27T17:12:32.000Z" title="发表于 2026-12-28 01:12:32">2026-12-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-27T17:12:32.000Z" title="更新于 2026-12-28 01:12:32">2026-12-28</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">9.4k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>28分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Text2SQL"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="post-content" id="article-container"><p>Text2SQL：一句话查数据库，背后要过几道关</p>
+<p>前言：前两章把 RAG 从原理讲到了工程化，查的都是文档这类资料。这一章换一类数据源，讲 Text2SQL：用户用一句话提问，系统生成 SQL 去查数据库。单表很简单，难点在表多了以后怎么选对表、补全关联、统一指标口径、拆解复杂问题、出错后自己改，以及怎么防止它把库查坏。</p>
+<p>学到什么程度：能讲清多表场景下从选表到生成 SQL 的完整流程，知道语义层和本体分别解决什么问题，知道每一步可能出什么问题、怎么防护。SQL 和伪代码看懂就行。</p>
+<p>一、Text2SQL：用自然语言查数据库</p>
+<p>前面学的 RAG 都是在非结构化数据（文档、FAQ、手册）上做检索。但企业最核心的数据往往不在文档里，而是在数据库里。Text2SQL 可以看成把 RAG 的思路用到结构化数据上（表多时先检索出相关的表，表少也可以把整个 schema 直接给模型）：让用户用自然语言提问，系统自动生成 SQL 查询数据库并返回结果。</p>
+<p>这是企业 AI 应用里需求很大的场景。对后端开发者来说，Text2SQL 正好能用上你已有的 SQL 和数据库经验。</p>
+<p>1.1 基本流程</p>
+<p>Text2SQL 的核心流程四步：</p>
+<p>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>用户提问（自然语言）<br>  ↓<br>① 组装上下文：把数据库 schema（表名、字段、类型、关系）和用户问题一起构造 Prompt<br>  ↓<br>② 生成 SQL：大模型根据 schema 和问题生成 SQL<br>  ↓<br>③ 执行 SQL：在数据库上执行，获取查询结果<br>  ↓<br>④ 结果呈现：（可选）让大模型把查询结果用自然语言总结给用户<br>对于只有几张表的简单场景，把所有表的 schema 塞进 Prompt 就行：</p>
+<p>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>你是一个 SQL 专家。根据以下数据库 schema 和用户问题，生成正确的 SQL 查询。<br>只生成 SELECT 语句，不要生成任何修改数据的语句。</p>
+<p>数据库 schema：</p>
+<ul>
+<li>users (id INT PRIMARY KEY, name VARCHAR, email VARCHAR, department_id INT)</li>
+<li>departments (id INT PRIMARY KEY, name VARCHAR, manager_id INT)</li>
+</ul>
+<p>用户问题：市场部有多少人？<br>在这种只有几张表的简单场景下，主流大模型一般都能写对 SQL。</p>
+<p>1.2 多表场景：核心挑战</p>
+<p>单表 Text2SQL 简单是因为 schema 全塞得进上下文。但真实的企业数据库动辄几十上百张表，这时候问题就来了：</p>
+<p>挑战一：Schema 全量塞入效果差、成本高。 100 张表，每张 10-20 个字段，加上类型、注释、外键关系，轻松几万 token。虽然现在主流模型的上下文窗口足够大，塞进去不会溢出，但大量无关 schema 会导致模型“注意力分散”，在几十张不相关的表里找不到重点，SQL 生成准确率反而下降。同时每次查询都发送几万 token 的 schema，API 调用成本和延迟也会大幅增加。</p>
+<p>挑战二：表间关系容易搞错。 多表查询的核心是 JOIN，而 JOIN 条件取决于表之间的外键关系。表越多关系越复杂，模型越容易生成错误的 JOIN 条件。</p>
+<p>挑战三：用户问题涉及哪些表不明确。 用户问“上个月离职的人数”，到底要查 employees 表、hr_changes 表、还是 resignation_records 表？不同企业可能用完全不同的表名和结构存储相同的业务数据。</p>
+<p>这三个挑战都指向同一个问题：怎么让模型看到正确的表。这和 RAG 要解决的问题是一样的，只不过检索对象从“文档块”变成了“表的 schema”。</p>
+<p>1.3 两阶段架构：先选表，再生成 SQL</p>
+<p>多表 Text2SQL 的主流方案是两阶段架构：</p>
+<p>1<br>2<br>3<br>4<br>5<br>6<br>7<br>用户提问<br>  ↓<br>第一阶段：选表（从几十上百张表中筛选出相关的 3-8 张）<br>  ↓<br>第二阶段：生成 SQL（只基于选中表的完整 schema 来生成）<br>  ↓<br>执行 &amp; 返回结果<br>第一阶段决定模型能不能看到正确的表，选表有三种主流策略。</p>
+<p>策略一：Schema RAG</p>
+<p>跟前面学的文档 RAG 思路完全一致，只是检索对象换成了表 schema。</p>
+<p>做法：为每张表生成一段描述文本（表名 + 字段名 + 业务描述），用 Embedding 模型转成向量，存入向量数据库。用户提问时，把问题也转成向量，检索最相关的 Top-K 张表，只把这些表的完整 schema 送入第二阶段。</p>
+<p>优点是实现简单，可以直接使用现有的向量库和检索代码。缺点是纯语义匹配可能漏掉间接相关的表：比如用户问的是订单问题，但 JOIN 需要用到 users 表做关联，语义上却不太相关。漏掉的表怎么补回来，后面讲关系补全时再说。</p>
+<p>策略二：LLM 两轮筛选</p>
+<p>第一轮：把所有表的摘要信息（表名 + 一句话描述）给模型，让模型判断哪些表与问题相关。第二轮：只把选中表的完整 schema 发给模型，生成 SQL。</p>
+<p>优点是模型能理解表间关系（判断出需要 JOIN 哪些表），选表准确率更高。缺点是多一次 LLM 调用，成本和延迟增加。当表的数量超过几百张时，摘要本身也可能塞不进上下文，这时候需要先用 Schema RAG 做粗筛，再用 LLM 做精选。</p>
+<p>策略三：业务域分组</p>
+<p>按业务领域预先把表分组：</p>
+<p>用户问题先路由到对应的业务域（用分类模型或关键词匹配），然后只加载该域的表。</p>
+<p>优点是确定性强、速度快、不依赖 LLM 选表。缺点是需要人工维护分组规则，跨域查询（如“每个部门的订单总额”涉及 HR 域和订单域）需要额外处理，常见做法是后面要讲的关系补全，沿表之间的关系把另一个域的表补进来。</p>
+<p>生产环境中三种策略常组合使用。 比如先用业务域分组做粗筛，再用 Schema RAG 或 LLM 筛选做精选。</p>
+<p>1.4 关系补全：补上 JOIN 需要的表</p>
+<p>不管是 Schema RAG 粗筛还是 LLM 精选，纯靠语义或模型判断都可能漏掉间接相关的表（比如 JOIN 需要经过的中间表）。所以选完表后，还要沿着表之间的外键关系把缺的表补进来，这一步叫关系补全。</p>
+<p>假设用户问“每个部门的订单总额”，Schema RAG 可能只选出了 orders 和 departments，但 orders 表没有直接关联 departments 的外键，它只有 user_id，需要通过 users 表做中间 JOIN。</p>
+<p>图：选完表后查表间外键关系图，自动把缺少的中间桥接表 users 补齐，再把三张表的结构一起交给模型写查询。</p>
+<p>做法是预先构建一张表间关系图（基于外键或人工标注），选完表后自动沿关系图把“桥接表”补进来，确保 JOIN 条件不缺失。</p>
+<p>外键关系图只能表示“哪两个字段能 JOIN”，表示不了业务含义。比如 orders.status_code &#x3D; 4 表示“已取消”，users.vip_level &gt;&#x3D; 3 表示“高级会员”，这些规则藏在数据里，外键图里看不到。怎么把这些业务含义整理出来，后面讲语义层和本体时会讲。表少、连接简单时，外键关系图加上充分的 Schema 描述（下一节讲）通常够用。</p>
+<p>1.5 Schema 预处理与描述优化</p>
+<p>选对了表、补全了关系，模型要读的仍然是原始的 schema。前面文档 RAG 讲过“文档质量决定上限”，在 Text2SQL 中同样适用。但真实的企业数据库常常有这样的问题：原始 schema 本身对模型不友好，需要先做预处理。</p>
+<p>真实数据库的 schema 长什么样</p>
+<p>教程里的例子都是 user_id、order_date 这种一眼能看懂的字段名。有些企业数据库的命名不规范，比如这张订单表：</p>
+<p>f_amt、tp_cd、st_cd 这种字段名含义不明，模型只能猜业务含义，生成的 SQL 准确率容易大幅下降。</p>
+<p>把 schema 交给模型之前先做标准化</p>
+<p>在把 schema 交给模型之前，先做一轮清洗和标准化：</p>
+<p>预处理步骤</p>
+<p>做什么</p>
+<p>示例</p>
+<p>字段重命名</p>
+<p>把缩写展开为可读名称</p>
+<p>f_amt → final_amount（最终金额）</p>
+<p>元数据注释</p>
+<p>为每个字段补充业务含义</p>
+<p>st_cd INT → status_code INT – 订单状态：0&#x3D;待支付 1&#x3D;已支付…</p>
+<p>表名标准化</p>
+<p>把表名翻译成业务含义</p>
+<p>t_od_inf → orders（订单信息表）</p>
+<p>关系标注</p>
+<p>显式标明外键关系</p>
+<p>usr_ref → users.id</p>
+<p>这些友好名称只是给模型看的描述，真实库里的表名和字段名没变。要么在模型描述里保留真实标识符，生成 SQL 后再做一层映射，要么建一个用友好名称的视图让模型查视图，否则生成的 SQL 会找不到 orders、final_amount。</p>
+<p>这个预处理可以人工做一次然后持久化，也可以让模型批量生成初稿，再人工校验。</p>
+<p>预处理后的效果对比：</p>
+<p>字段含义写清楚以后，模型猜错字段的情况会明显减少。很多 Text2SQL 项目里，Schema 预处理是最值得优先投入的一项优化。</p>
+<p>字段描述说明了每个字段是什么，模型还是不知道这张表平时怎么查。所以还可以为每张表附带 1-2 个典型查询示例，帮助模型理解常见用法：</p>
+<p>1.6 语义层：把指标的算法统一定义下来</p>
+<p>前面的选表、关系补全和 Schema 预处理，解决的是模型能不能找对表和字段。还有一类错误更麻烦：表和字段都对，SQL 也能执行，算出来的数却和财务报表对不上。</p>
+<p>比如运营问“上个月销售额是多少”。模型可能写 SUM(final_amount)，把已取消的订单也算了进去，时间用的是下单时间。财务口径的销售额只算已完成的订单，要扣掉退款，时间按支付时间算。同样叫“销售额”，算法不一样，结果就不一样。这种 SQL 执行时不会报错，结果看起来也合理，所以很难被发现。</p>
+<p>语义层（Semantic Layer）就是在数据库和模型之间加一层统一的定义，把指标怎么算、能按哪些维度拆、用哪个时间字段写成一份配置。下面是一份示意配置，真实产品的格式各不相同：</p>
+<p>用户问到“销售额”或者“营业额”时，系统使用的都是这一份定义，模型不用再猜算法。</p>
+<p>语义层有两种主流用法</p>
+<p>用法</p>
+<p>模型输出什么</p>
+<p>SQL 由谁保证</p>
+<p>例子</p>
+<p>模型只选指标和维度，SQL 由引擎生成</p>
+<p>指标名、维度、时间范围</p>
+<p>引擎按配置确定性地生成，模型选对了，SQL 就是对的</p>
+<p>dbt 的 MetricFlow</p>
+<p>模型仍然写 SQL，语义模型作为上下文</p>
+<p>针对语义模型里的逻辑表写的 SQL，再转换成能在真实表上执行的 SQL</p>
+<p>靠检索、编译器校验和出错后修正</p>
+<p>Snowflake Cortex Analyst</p>
+<p>第一种用法里，模型的输出大概是这样：</p>
+<p>第一种更可靠，但只能回答配置里有的问题；第二种覆盖面更广，SQL 对不对仍然要靠后面的校验。实际项目常把两种结合起来：标准指标走第一种，配置里没有的零散问题（常叫长尾问题）再让模型写 SQL。长尾问题让模型写 SQL 时，要在结果里标明这是临时算法，让用户确认，不能把它当成标准指标返回。</p>
+<p>两种方式出错时的表现不一样</p>
+<p>dbt 官方的说法是，直接生成 SQL 出错时，往往给出一个看起来合理的错误数字；语义层出错时，往往是报错或者回答不了，用户能看到失败。</p>
+<p>dbt 2026 年在一个 15 张表的保险数据集上，用 Sonnet 4.6 和 GPT-5.3 Codex 做过测试，一共 11 道题，每题跑 20 次。表结构不做额外建模时，语义层能覆盖的题，语义层的准确率是 100%，直接生成 SQL 是 51.2% 到 62.5%；需要关联太多实体、超出语义层能力的题，语义层是 0%，直接生成 SQL 是 70% 到 100%。补了三个数据模型以后，语义层能回答全部题目，准确率是 98.2% 到 100%，直接生成 SQL 也提高到 84.1% 到 90.0%。这是卖语义层的厂商自己测的，题量也小，可以用来理解两种方式的特点，自己项目的准确率还是要用业务问题来测。</p>
+<p>语义层的代价是要有人定义和维护指标。业务改了口径，配置要跟着改，改完要跑回归测试，确认没有影响其他问题的结果。</p>
+<p>1.7 本体：把业务对象和关系写成程序能读的模型</p>
+<p>语义层回答的是“这个数怎么算”。还有一类问题它回答不了：用户说的这个词对应哪个业务对象，对象之间怎么连，一个分类的判定规则是什么。</p>
+<p>比如用户问“线上渠道的订单”。库里的 channel 字段存的是 APP、MINI、POS，“线上”不是其中任何一个值，它是 APP 和 MINI 的组合。再比如订单和订单明细是一对多，把两张表连起来再对订单金额求和，一单有几行明细，金额就被加了几遍。这些知识一般散在建模文档、历史 SQL 和资深同事的经验里，模型看不到。</p>
+<p>本体（Ontology）把业务里的东西和它们之间的关系，写成一份程序能读的模型，一般包括三块内容：</p>
+<p>●<br>对象：订单、用户、商品这些业务实体，写明对应哪张表、主键是什么；</p>
+<p>●<br>属性：对象的字段，枚举型的字段要把码值和含义写上，比如库里存 APP，业务上叫手机应用；</p>
+<p>●<br>关系：两个对象怎么连接，连接条件是什么，一对多还是多对一（这叫基数）。</p>
+<p>可以用 YAML 写，放在代码仓库里维护：</p>
+<p>Text2SQL 用上本体以后，可以做这几件事：</p>
+<p>1<br>把用户的说法对应到数据。“手机应用”对应码值 APP，“线上”对应 channel_group 这条规则，由代码展开成过滤条件，模型不用猜码值。</p>
+<p>2<br>计算连接路径。代码解析出问题涉及的对象，在关系图上找最短路径，把路径和每一段的连接条件交给模型。前面讲的关系补全用的就是这个思路，本体里的信息更完整。</p>
+<p>3<br>防止重复计算。订单金额存在订单表里，连上明细表以后，每个订单会按明细行数重复出现，这时对金额求和就会多算。本体里把订单到明细标成一对多以后，代码会在生成时告诉模型这里有重复计算的风险；校验时如果发现 SQL 连上明细表后直接对订单金额求和，就判定这条 SQL 不合格。</p>
+<p>4<br>校验过滤值。SQL 里的枚举值不在本体声明的码值里，就判定校验失败，让模型重写。</p>
+<p>本体和相近的概念有什么区别</p>
+<p>概念</p>
+<p>回答什么问题</p>
+<p>例子</p>
+<p>数据字典</p>
+<p>这个字段是什么意思</p>
+<p>st_cd 是订单状态</p>
+<p>语义层</p>
+<p>这个指标怎么算</p>
+<p>销售额的公式、过滤条件、时间字段</p>
+<p>本体</p>
+<p>这个业务对象是什么，和谁有关</p>
+<p>订单对应 orders 表，订单到明细是一对多</p>
+<p>知识图谱</p>
+<p>实体和关系存在哪里，程序怎么遍历</p>
+<p>图数据库里的订单、商品节点和它们之间的边，本体可以存进去</p>
+<p>这几个概念没有公认的严格边界，各家的叫法也有重叠，比如 dbt 把自己的指标、维度、实体和关系统称为 ontology。微软的数据分析平台 Fabric 里有一组叫 Fabric IQ 的功能，专门给数据定义业务含义，它的文档这样描述语义层和本体的关系：语义模型提供可信的指标，本体定义这些指标所用的业务语言，并且可以从语义模型生成本体。</p>
+<p>Palantir Foundry 是比较有代表性的本体产品，它除了对象、属性和关系，还有动作类型，用来定义怎么修改对象。用自然语言查数据只读不改，一般只用对象、属性和关系这三块。对象和关系只有几十个时，YAML 加一张内存里的小图就够了，不需要图数据库；表特别多、关系特别复杂时，才考虑存进知识图谱。</p>
+<p>本体和语义层可以配合使用：指标挂在对象上，表之间的连接关系只在本体里写一份。语义层从本体里查指标属于哪个对象；长尾问题交给模型写 SQL 时，连接路径和码值也从本体里取。</p>
+<p>图：标准指标走上方的语义层，由引擎确定性生成 SQL；长尾问题走下方的本体路径，本体同时向上支撑语义层的对象和表关系。</p>
+<p>阿里的做法：从生产 SQL 里抽出业务规则</p>
+<p>前面的 YAML 是手写的示意，真实项目里对象、码值和规则很多，靠人手写不全，一种办法是从已有的生产 SQL 里抽。阿里的一个数据研发团队公开分享过一套用本体生成 SQL 的做法，叫 OntSQL Agent。他们的判断是，模型已经能稳定写出语法正确的 SQL，主要问题是选错表、用错字段、指标口径对不上，原因是业务知识散在历史代码和资深研发的经验里。做法有这几步：</p>
+<p>●<br>确定范围：从业务交付表、看板展示表找出核心表，再沿数据血缘（表之间的上下游加工关系）往外扩展。</p>
+<p>●<br>抽取规则：从生产 SQL 里把 CASE WHEN 拆成结构化的条件和结果，每条都记下来源。</p>
+<p>●<br>校验规则：每条规则都要能在生产 SQL 里找到对应的分支，找不到就判定为模型编造，直接删除。</p>
+<p>●<br>按需召回：规则有上千条，全部放进提示词会干扰模型，所以先判断任务类型，再取相关的对象、规则和相似的历史 SQL。</p>
+<p>●<br>把规则当参考资料：他们早期把规则写成必须遵守的指令，模型遇到规则没覆盖的情况就不会推理，质量反而下降，后来改成只提供依据，由模型判断是否采用。</p>
+<p>●<br>持续修正：对比 AI 初稿和最终上线的 SQL，人工改过的字段、过滤条件和口径，确认后写回本体。</p>
+<p>这套做法面向的是数据研发人员写上线运行的生产 SQL，投入比业务人员临时查数据大得多。效果数据是阿里内部的，文章也说业务规则仍然是主要瓶颈。</p>
+<p>什么时候需要本体</p>
+<p>本体的维护成本不低。多人维护时口径会冲突，每个对象要有负责人；规则抽取只能抽到写在 SQL 里的规则；它只保证对象、连接和码值有依据，指标算对还要靠语义层。公开的效果数据也很少，常被引用的 data.world 研究是厂商在单一保险数据集上做的，不能直接外推。</p>
+<p>可以这样选：表少、连接简单，做好 Schema 预处理和示例库就够了；指标口径要求严，加语义层；表多、连接路径复杂，码值和业务规则散在各处，再加一层轻量本体。</p>
+<p>1.8 复杂查询分解：先拆问题再组 SQL</p>
+<p>前面的流程假设用户的问题可以用一条 SQL 解决。但现实中的问题往往更复杂：</p>
+<p>“各部门中销售额最高的员工的平均工龄是多少？”</p>
+<p>这个问题至少包含三步逻辑：1、按部门找出每个部门销售额最高的员工 → 2、查出这些员工的入职日期 → 3、计算平均工龄。虽然理论上能写成一条嵌套 SQL，但让模型一步到位生成如此复杂的查询，准确率很低。</p>
+<p>把复杂问题分解成子问题（Query Decomposition）</p>
+<p>把复杂问题拆成多个简单子问题，每个子问题独立生成 SQL，最后合并结果。</p>
+<p>拆完以后，子问题的结果怎么接起来，有两种做法：</p>
+<p>策略</p>
+<p>做法</p>
+<p>适用场景</p>
+<p>子查询拆分</p>
+<p>拆成多条独立 SQL，程序端合并结果</p>
+<p>子问题之间相对独立</p>
+<p>CTE 组装</p>
+<p>拆成多个逻辑步骤，用 WITH (CTE) 组装成一条 SQL</p>
+<p>子问题有上下游依赖</p>
+<p>CTE（Common Table Expression，公用表表达式）就是用 WITH 给一段子查询起个名字，后面的查询可以直接使用。这种组装方式更常用，因为数据库自己做 JOIN 和聚合，不用把中间结果取回程序再合并，一般更快：</p>
+<p>这里假设 orders 表直接带 department_id 和 employee_id，并按一种业务口径写：销售额并列最高的人都算，工龄按 365 天粗算成年。口径不同就改 SQL。</p>
+<p>分解后每一步的逻辑都比较简单，模型比一次写出整个复杂查询更容易写对。</p>
+<p>分解既要把问题拆开，又要把结果合回去，所以实现时通常分成两个环节：Decomposer 负责把复杂问题拆解成子问题并分别生成 SQL，Refiner 负责检查、合并和优化最终 SQL。这两个环节可以写在一个流程里，也可以做成两个 Agent 分工，多 Agent 后面会专门讲。</p>
+<p>1.9 出错后重试与自验证</p>
+<p>模型生成的 SQL 不总是能一次执行成功，可能有语法错误、字段名拼错、类型不匹配等问题，这时候就需要出错后重试。</p>
+<p>重试时要把数据库的报错信息反馈给模型，保留错误类型和报错的位置，并先去掉报错里可能带有的用户数据和连接信息，一般最多重试 2 到 3 次。比如数据库报 column ‘user_name’ does not exist，模型看到后通常能自己修正（改成 name 或 username）。</p>
+<p>这和下一章要讲的 Agent 循环很像：执行结果回到模型，模型据此重新生成。下一章会学到的 ReAct 模式，循环是“推理→行动→观察→再推理”，放到这里就是“生成 SQL→执行→看报错→修正 SQL”。不过这里要不要重试、最多重试几次，都是代码定好的，下一章会讲 Agent 和这种固定流程的区别。</p>
+<p>进阶：SQL 自验证</p>
+<p>报错重试只能抓住执行失败的 SQL，更麻烦的是能执行、结果却算错的 SQL。所以除了“执行报错才修正”这种被动策略，还有一种主动策略：在执行前让模型自己验证 SQL 是否正确：</p>
+<p>自验证相当于让模型做一轮“自我 Code Review”，能在执行前就拦住一部分逻辑错误（比如 JOIN 条件写反、该按某个维度分组却没分等）。这类错误能正常执行，但会返回错误的结果，比执行报错更危险，因为你都不知道结果是错的。</p>
+<p>图：左环在执行前主动自查逻辑，拦住能执行却算错数的 SQL；右环在执行报错后先剥离隐私和连接串，再把错因传回模型有限次重试。</p>
+<p>错误重试解决的是执行报错，自验证能拦下一部分能执行但逻辑错误的 SQL。两者能把准确率提升多少，要用你自己业务的测试问题来量，看的是结果正确率，只看执行成功率不够。</p>
+<p>1.10 安全防线：四层防护</p>
+<p>Text2SQL 会直接在数据库上执行模型生成的 SQL，可能破坏数据，也可能读到不该看的数据，所以需要做多层防护：</p>
+<p>第一层：只读数据库账号</p>
+<p>连接数据库时使用只有 SELECT 权限的只读账号，从数据库层面杜绝一切写操作。即使后面的 SQL 校验漏掉了危险语句，数据库也会拒绝写操作，所以这一层一定要有。</p>
+<p>第二层：SQL 白名单校验</p>
+<p>执行前对生成的 SQL 做检查：只允许单条 SELECT 语句，禁止 DELETE、UPDATE、INSERT、DROP、ALTER、TRUNCATE 等。只靠关键词正则容易被绕过（多语句、子查询里的写操作、SELECT … INTO 这类），正式场景用 SQL 解析器把整条输入解析成语法树（AST），再检查语句类型、子查询、用到的表和函数。</p>
+<p>第三层：数据权限隔离</p>
+<p>只向模型暴露当前用户有权访问的表和字段。敏感字段（手机号、身份证、薪资）从 schema 中直接剔除。必要时由后端按登录身份对生成的 SQL 做行级过滤，要用 SQL 解析器改写每个分支，不要直接拼字符串，否则 UNION、子查询容易漏掉。这和前面讲的 RAG 权限控制是同一个思路。这些限制要由后端按当前用户身份强制执行，或者靠数据库的权限和视图。如果只是在 Prompt 里不提某张表，模型还是可能生成访问它的 SQL，这不算权限控制。</p>
+<p>第四层：资源保护</p>
+<p>设置查询超时（如 10 秒），防止全表扫描或笛卡尔积拖垮数据库。强制追加 LIMIT（如最多返回 500 行），防止返回海量数据。在只读从库上执行，可以把查询压力从主库分走，但从库有复制延迟，数据可能比主库慢几秒到几分钟。</p>
+<p>图：四道防线按查询流向层层设卡，从输入剔除敏感列、AST 语法树拦截与行级权限过滤，到强制加 LIMIT 和超时，最后用只读账号连只读从库挡住写操作并分担主库查询压力。</p>
+<p>在生产环境中，只读账号 + SQL 白名单是最低要求，涉及私有数据或多租户时，权限隔离也是必须的；资源保护可以根据业务规模逐步加上。</p>
+<p>1.11 主流系统的共同做法</p>
+<p>前面各个环节是分开讲的，真实系统怎么把它们组合起来？Uber 的 QueryGPT、LinkedIn 的 SQL Bot 都公开过比较详细的实现，共同点有这些：</p>
+<p>●<br>先缩小范围。Uber 按业务域把表和 SQL 样例组织成 workspace，先判断问题属于哪个业务域，选出候选表后还让用户确认或修改，再用模型去掉无关的列。LinkedIn 先检索出 20 张表，再让模型打分，保留 7 张。</p>
+<p>●<br>把业务知识做成可以检索的资料。术语、指标定义、表文档都整理出来，提问时按需取用，不靠提示词里零散的说明。</p>
+<p>●<br>历史 SQL 是很有用的资料。LinkedIn 在 133 道题的内部评测里，去掉示例查询后，正确的表被选中的比例从 78% 降到 60%。</p>
+<p>●<br>执行前先校验，出错后有限次修复。LinkedIn 用 Trino 的 EXPLAIN 检查语法和语义，再单独检查表名和字段名是否存在，最多修复两次。</p>
+<p>●<br>用自己的真实问题评测，选表和生成分开看。Uber 有两种评测：一种让系统自己判断业务域和表，看端到端效果；一种直接给定正确的业务域和表，单独评估后面的环节。</p>
+<p>这些系统也没有彻底解决问题，Uber 的博客明确写了模型仍然可能用不存在的表或字段。</p>
+<p>公开榜单 BIRD、Spider 2.0 的分数也不能直接当成项目准确率。榜单的数据和业务知识是整理好的，企业里的业务知识散在文档和历史 SQL 里，表的数量和命名也复杂得多。项目的准确率要用自己业务的问题来测。</p>
+<p>1.12 Text2SQL 和文档 RAG 的对比</p>
+<p>Text2SQL 可以看成 RAG 在结构化数据上的应用（表多的时候就是先检索 schema 再生成），两者的核心思路很接近，不过 Text2SQL 不一定都要做检索：表少的话把 schema 全放进 Prompt 也行：</p>
+<p>维度</p>
+<p>文档 RAG</p>
+<p>Text2SQL</p>
+<p>数据类型</p>
+<p>非结构化（文档、FAQ）</p>
+<p>结构化（数据库表）</p>
+<p>检索对象</p>
+<p>文档块</p>
+<p>表 Schema</p>
+<p>向量化内容</p>
+<p>文档文本</p>
+<p>表名 + 字段 + 业务描述</p>
+<p>检索目的</p>
+<p>找到相关文档送给 LLM</p>
+<p>找到相关表的 schema 送给 LLM</p>
+<p>生成目标</p>
+<p>自然语言回答</p>
+<p>SQL 查询语句</p>
+<p>结果验证</p>
+<p>人工或模型判断回答质量</p>
+<p>先执行看是否报错，再用参考结果或业务人员核对（执行成功不等于结果对）</p>
+<p>质量关键</p>
+<p>文档切割质量</p>
+<p>Schema 描述质量</p>
+<p>安全重点</p>
+<p>防止信息泄露</p>
+<p>防止破坏性 SQL + 信息泄露</p>
+<p>理解了 RAG 的完整流程，Text2SQL 就容易理解了：选表策略对应文档检索，Schema 描述质量对应文档切割质量，RAG 的思路在这里基本都能沿用。</p>
+<p>本篇小结</p>
+<p>Text2SQL 要点：</p>
+<p>环节</p>
+<p>核心方案</p>
+<p>要点</p>
+<p>选表</p>
+<p>Schema RAG &#x2F; LLM 筛选 &#x2F; 业务域分组</p>
+<p>多表的核心挑战是“让模型看到正确的表”</p>
+<p>关系补全</p>
+<p>外键关系图自动补桥接表，进阶用知识图谱</p>
+<p>防止 JOIN 条件缺失</p>
+<p>Schema 预处理</p>
+<p>字段重命名（保留真实标识符或建视图）、元数据注释、关系标注</p>
+<p>真实数据库的字段名对模型不友好，需要先标准化</p>
+<p>语义层</p>
+<p>把指标公式、过滤条件、时间字段写成配置</p>
+<p>解决口径不一致；标准指标由引擎生成 SQL，长尾问题要标明是临时算法</p>
+<p>本体</p>
+<p>对象、属性、关系写成程序能读的模型</p>
+<p>把说法对应到码值、算连接路径、防重复计算；表多、关系复杂时才需要</p>
+<p>复杂查询分解</p>
+<p>Decomposer 拆子问题 + Refiner 合并优化</p>
+<p>拆开以后每一步更容易写对</p>
+<p>错误修正与自验证</p>
+<p>出错后重试 + 执行前让模型自查</p>
+<p>报错时让模型修正，执行前再检查一遍逻辑</p>
+<p>安全防护</p>
+<p>只读账号 + SQL 白名单 + 权限隔离 + 资源保护</p>
+<p>只读账号和 SQL 校验是最低要求，涉及私有数据或多租户时权限隔离也必须做</p>
+<p>整条主线：</p>
+<p>Text2SQL 把 RAG 的方法论应用到结构化数据上 → 先选对表，补全 JOIN 需要的关系表 → 用语义层统一指标口径，必要时用本体整理业务对象和关系 → 复杂问题先拆子问题再合并 → 出错后重试和自验证 → 只读账号、SQL 白名单等四层防护保护数据库。</p>
+<p>这条流程的每一步都可以继续优化，但数据质量（文档描述质量、Schema 描述质量）决定了系统效果的上限，再好的检索和生成策略，也弥补不了源头数据的缺陷。</p>
+<p>面试这样答</p>
+<p>问：数据库表很多的时候，Text2SQL 怎么做？</p>
+<p>用两阶段，先选表，再生成 SQL。选表可以用 Schema RAG，把每张表的表名、字段和业务描述向量化，按用户问题检索；也可以把所有表的一句话描述交给模型，让它选；表能按业务域划分时，先路由到对应的业务域。生产里常组合使用，比如先按业务域粗筛，再用检索或者模型精选。选完以后，沿表间关系图把 JOIN 需要的中间表补进来，比如 orders 要经过 users 才能关联 departments。</p>
+<p>问：数据库字段命名很乱，模型看不懂怎么办？</p>
+<p>先做 Schema 预处理。把缩写展开成可读名称，给字段补上业务含义和枚举值，比如 st_cd 的 0 是待支付、1 是已支付，再标明外键关系。这些友好名称只给模型看，真实的库没有变，所以要么保留真实标识符、生成 SQL 后做映射，要么建视图让模型查视图。描述可以让模型批量生成初稿，再由人校验。每张表还可以带一两条典型查询作为示例。</p>
+<p>问：语义层是什么？解决什么问题？</p>
+<p>语义层是在数据库和模型之间加一层统一定义，把指标的公式、过滤条件、时间字段和可用维度写成配置。它解决的是口径问题，比如销售额要不要扣退款、按下单时间还是支付时间，这类错误 SQL 能执行，结果也像对的，很难发现。标准指标让模型只选指标和维度，由代码按配置生成 SQL；配置里没有的长尾问题才让模型写 SQL，并在结果里标明是临时算法，让用户确认。代价是指标要有人定义和维护，改了配置要跑回归。</p>
+<p>问：本体是什么，和语义层有什么区别？</p>
+<p>本体是把业务对象和它们的关系写成程序能读的模型，分对象、属性、关系三块。语义层回答这个数怎么算，本体回答这个东西是什么、和谁有关，比如订单对应哪张表、渠道码值 APP 是手机应用、订单到明细是一对多。有了本体，代码能把用户的说法对应到码值，在关系图上算连接路径，校验时还能发现一对多连接后的重复汇总。表少、连接简单的项目不需要本体，它也不保证指标算对，指标口径还是靠语义层。</p>
+<p>问：怎么评估 Text2SQL 的准确率？</p>
+<p>用自己业务的真实问题做评测集，每道题配人工确认的标准 SQL 或者参考结果。选表和 SQL 生成分开评：选表看正确的表有没有被选中；生成时直接给正确的表，单独看 SQL 对不对；最后再跑端到端。判断对错要比较执行结果，执行成功不等于结果正确。BIRD、Spider 这些公开榜单的分数不能当成项目准确率，因为企业的业务知识和表结构差别很大。</p>
+<p>问：多表关联的复杂查询怎么做？</p>
+<p>把复杂问题拆成多个步骤。子问题互相独立时，拆成多条 SQL，在程序里合并结果；有上下游依赖时，用 CTE 把每一步写成一段 WITH，组装成一条 SQL，由数据库做 JOIN 和聚合。实现上分成两个环节，一个负责拆问题并生成子 SQL，一个负责检查、合并和优化最终的 SQL。</p>
+<p>问：生成的 SQL 报错或者结果不对怎么办？</p>
+<p>报错时把错误类型和出问题的位置反馈给模型重新生成，反馈之前去掉里面的用户数据和连接信息，最多重试两三次。能执行但结果错更危险，比如 JOIN 条件写错，所以执行前再让模型检查一遍 SQL 有没有回答用户的问题、JOIN 和过滤条件对不对。执行成功不等于结果正确，上线前要用带参考结果的问题测试，关键结果让业务人员核对。</p>
+<p>问：怎么防止 Text2SQL 把库查坏，或者查到不该看的数据？</p>
+<p>靠四层防护。数据库账号只给 SELECT 权限；执行前用 SQL 解析器检查，只允许单条 SELECT，子查询、用到的表和函数都要检查；只向模型暴露当前用户能看的表和字段，敏感字段直接剔除，由后端按登录身份做行级过滤；最后设置查询超时、强制 LIMIT，并在只读从库上执行。其中只读账号和 SQL 校验是最低要求，涉及私有数据或多租户时权限隔离也必须做。</p>
+<p>RAG 和 Text2SQL 用起来还是你问一句、它答一句。下一章进入 Agent，看大模型怎么自己决定调什么工具，一步步把事做完。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://quruipeng666.github.io">GDQLF</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://quruipeng666.github.io/2026/12/28/Text2SQL/">http://quruipeng666.github.io/2026/12/28/Text2SQL/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="http://quruipeng666.github.io" target="_blank">GDDA</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="/img/favicon.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/2026/12/28/%E5%85%AD%E6%B5%8B/" title="六测"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">六测</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/favicon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">GDQLF</div><div class="author-info__description">🐧2338946233@qq.com</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">45</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/QuRuiPeng666"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/Text2SQL/" title="Text2SQL">Text2SQL</a><time datetime="2026-12-27T17:12:32.000Z" title="发表于 2026-12-28 01:12:32">2026-12-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/%E5%85%AD%E6%B5%8B/" title="六测">六测</a><time datetime="2026-12-27T17:10:52.000Z" title="发表于 2026-12-28 01:10:52">2026-12-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/RAG%20%E8%BF%9B%E9%98%B6%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/" title="RAG 进阶与工程化">RAG 进阶与工程化</a><time datetime="2026-12-27T17:09:49.000Z" title="发表于 2026-12-28 01:09:49">2026-12-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/%E4%BA%94%E6%B5%8B/" title="五测">五测</a><time datetime="2026-12-27T17:08:24.000Z" title="发表于 2026-12-28 01:08:24">2026-12-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/RAG%20%E5%8E%9F%E7%90%86%E4%B8%8E%E5%85%A8%E6%B5%81%E7%A8%8B/" title="RAG 原理与全流程">RAG 原理与全流程</a><time datetime="2026-12-27T17:06:31.000Z" title="发表于 2026-12-28 01:06:31">2026-12-28</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By GDQLF</div><div class="footer_custom_text">Hi, welcome to my <a target="_blank" rel="noopener" href="https://butterfly.js.org/">blog</a>!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="/js/tw_cn.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"></div><script src="/js/tts-player.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
