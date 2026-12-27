@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>五测 | GDDA</title><meta name="author" content="GDQLF"><meta name="copyright" content="GDQLF"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="五测 使用方式：读完这一章再做。这里的题多是场景题、对比题和排错题，用来检查你是不是真的读懂了；先自己答，再对答案，答不上的回到“对应小节”重读。这一章的题都标【通用】，Java 线和 Python 线的学员都要做。这一章最核心的面试题在章末“面试这样答”，教程里所有的面试题汇总在《面试通关 309 问（速记有答案版）》。 第五章-1【通用】公司规定维修手册不能出公司网络。候选的 Embeddin">
+<meta property="og:type" content="article">
+<meta property="og:title" content="五测">
+<meta property="og:url" content="http://quruipeng666.github.io/2026/12/28/%E4%BA%94%E6%B5%8B/index.html">
+<meta property="og:site_name" content="GDDA">
+<meta property="og:description" content="五测 使用方式：读完这一章再做。这里的题多是场景题、对比题和排错题，用来检查你是不是真的读懂了；先自己答，再对答案，答不上的回到“对应小节”重读。这一章的题都标【通用】，Java 线和 Python 线的学员都要做。这一章最核心的面试题在章末“面试这样答”，教程里所有的面试题汇总在《面试通关 309 问（速记有答案版）》。 第五章-1【通用】公司规定维修手册不能出公司网络。候选的 Embeddin">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://quruipeng666.github.io/img/favicon.png">
+<meta property="article:published_time" content="2026-12-27T17:08:24.000Z">
+<meta property="article:modified_time" content="2026-12-27T17:08:24.000Z">
+<meta property="article:author" content="GDQLF">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://quruipeng666.github.io/img/favicon.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://quruipeng666.github.io/2026/12/28/%E4%BA%94%E6%B5%8B/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  noticeOutdate: {"limitDay":365,"position":"top","messagePrev":"It has been","messageNext":"days since the last update, the content of the article may be outdated."},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: true,
+    post: true
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: GDQLF","link":"链接: ","source":"来源: GDDA","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体中文","cht_to_chs":"你已切换为简体中文","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#2d3035","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: true,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '五测',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: false,
+  postUpdate: '2026-12-28 01:08:24'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.1.1"><link rel="alternate" href="/atom.xml" title="GDDA" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/favicon.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">42</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="GDDA"><img class="site-icon" src="/img/favicon.png"/><span class="site-name">GDDA</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">五测</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-27T17:08:24.000Z" title="发表于 2026-12-28 01:08:24">2026-12-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-27T17:08:24.000Z" title="更新于 2026-12-28 01:08:24">2026-12-28</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">2.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="五测"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="post-content" id="article-container"><p>五测</p>
+<p>使用方式：读完这一章再做。这里的题多是场景题、对比题和排错题，用来检查你是不是真的读懂了；先自己答，再对答案，答不上的回到“对应小节”重读。这一章的题都标【通用】，Java 线和 Python 线的学员都要做。这一章最核心的面试题在章末“面试这样答”，教程里所有的面试题汇总在《面试通关 309 问（速记有答案版）》。</p>
+<p>第五章-1【通用】公司规定维修手册不能出公司网络。候选的 Embedding 模型里，text-embedding-3-large 在公开排行榜上分数靠前，BGE-M3 能本地部署；手册切出来的块最长有 1500 token 左右。同事说直接选排行榜上分数靠前的 text-embedding-3-large。你怎么选？</p>
+<p>先过两个硬条件。资料不能出网，用云端接口就要把每一块原文和每个问题发给厂商，所以 text-embedding-3-large 排除，只能选 BGE-M3、Qwen3-Embedding 这类能本地或私有化部署的。最长的块 1500 token，要确认模型的最大输入长度盖得住。</p>
+<p>两条都过的候选，拿自己的测试题比前五条里有没有找到对的资料，排行榜只当参考，最后再看维度带来的存储成本。</p>
+<p>对应小节：「主流 Embedding 模型」</p>
+<p>第五章-2【通用】把维修手册第 42 页的文字直接抽出来以后，下面三个问题各怎么处理？</p>
+<p>1<br>每页开头都有“XR-2070 维修手册 V3.2”，结尾都有“第 42 页”这类字样；</p>
+<p>2<br>故障码表被压成了一行，分不清哪个原因对应哪个故障码；</p>
+<p>3<br>接线图一个字都没留下。</p>
+<p>4<br>取每页最上面和最下面的一两行当候选，把数字换成占位符，一半以上的页面都出现的判成页眉页脚删掉；删之前抽几页看一眼，免得误删正文。</p>
+<p>5<br>按行拆，每行把表头和值拼成一句话，一行一块。用户问的往往只是一个故障码，整张表存一块，那一行的意思被几百行摊薄，检索排不上来。</p>
+<p>6<br>答案只在图里的，入库时让多模态模型给图写一段描述，拿描述去检索，命中后带出原图。</p>
+<p>对应小节：「文档加载与清洗」</p>
+<p>第五章-3【通用】“5.3 排气温度过高”一节两千来字，改用了父子切块：子块按段落切成 300 token 左右，父块是整节原文。上线后碰到两个问题：每本手册都有同一段安全警示，入库时被合并成了一条，用户问 XR-3000 的停机注意事项，回取到的却是 XR-2070 手册的章节；命中的几个子块属于三个不同的父块，三个父块拼进上下文以后，提示词长得快放不下了。分别怎么处理？</p>
+<p>1<br>入库时不跨文档合并重复段落，合成一条以后它只能挂在第一本手册下面，回取的父块就错了；重复内容留到检索出来以后再去重。</p>
+<p>2<br>三个父块都是两千来字，全送进去会挤占给回答的空间。按重排后的相关度只送最靠前的一两个父块，其余的只留命中的子块；章节本来就很短的手册，不必加父块这一层。</p>
+<p>对应小节：「父子切块：小块负责找，大块负责答」、「上下文窗口管理」</p>
+<p>第五章-4【通用】一次混合检索的名次是：片段甲在向量路、关键词路都排第 2；片段乙只在向量路排第 1，关键词路没找到；片段丙在向量路、关键词路都排第 8。k 取 60 时三者怎么排？如果 k 改成 5 呢？</p>
+<p>k 取 60 时是甲、丙、乙。每一路算 1&#x2F;(k+名次)，没找到的那一路不算：甲是 2&#x2F;62，约 0.0323；丙是 2&#x2F;68，约 0.0294；乙只有 1&#x2F;61，约 0.0164。k 大时名次之间差距很小，两路都找到的丙虽然名次靠后，也压过了只被一路找到的乙。</p>
+<p>k 改成 5 时是甲、乙、丙：甲 2&#x2F;7 约 0.286，乙 1&#x2F;6 约 0.167，丙 2&#x2F;13 约 0.154。k 越小，排第一的优势越大，乙就反超了丙。没有特别需要时，k 一般取 60。</p>
+<p>对应小节：「混合检索：语义 + 关键词两手抓」</p>
+<p>第五章-5【通用】还没加重排，测试集里有 40 道题的答案在知识库里，其中 14 道没答对。统计了两个数：40 道题里，RRF 合出的前二十条里有对的片段的有 36 道；前五条里有对的片段的有 26 道。加重排最多能让几道题在前五条里出现对的片段？剩下的问题出在哪？</p>
+<p>最多 10 道。重排只能在候选名单里重新排队，前二十条里有、前五条里没有的是 36 减 26，共 10 道，这 10 道对的片段已经在候选里、只是排得靠后。另外 4 道前二十条里根本没有对的片段，要回到检索去查。</p>
+<p>对的片段进了前五条，模型也不一定就答对，所以 10 道是重排在检索这一步能改善的上限，不等于答错的 14 道里能少错 10 道。加了重排以后，要分别看前五条里有对的片段的题数和答对的题数，才知道重排实际修好了多少。</p>
+<p>对应小节：「重排序（Reranking）：精中选精」</p>
+<p>第五章-6【通用】同事的方案是：每个问题检索之前，都先让模型改写成更规范的说法再搜。这样做有什么代价？换说法的改写放在哪更稳妥？</p>
+<p>代价是每个问题多一次模型调用，而且模型不知道手册里怎么叫，“温度报警怎么处理”可能被改成“工业设备温度异常处理方案”，搜出来全是通用资料，原来能排进前五的“5.3 排气温度过高”反而被挤出去。</p>
+<p>换说法的改写放在第一轮之后更稳妥：先用原话检索，资料够就直接回答；不够，再把第一轮片段里的手册叫法交给模型照着改写，最多再搜两轮。补全指代（“那风扇怎么拆”）的改写仍然要放在检索之前。</p>
+<p>对应小节：「查询重写与扩展」</p>
+<p>第五章-7【通用】“E217 是什么原因、怎么处理、要不要换风扇”拆成了三个子问题，每个子问题跑向量和关键词两路。几路结果怎么合成一份？重排拿哪句话打分？</p>
+<p>六个排名列表放在一起只做一次 RRF，同一个片段被几个子问题找到，分数累加，自然排得靠前。然后按片段 ID 去重，截前二十条送去重排。</p>
+<p>重排拿用户原话打分，原话里三件事都有；拿某一个子问题打分，另外两件事的片段会被压下去。多轮对话里，原话指补全了指代的那一句。有的框架默认只拼接去重、不重新排序，没接重排时要自己做一次 RRF。</p>
+<p>对应小节：「查询重写与扩展」</p>
+<p>第五章-8【通用】用户问“XR-2070 控制面板上的保养提醒怎么清除”，讲清除操作的那一章还没入库。检索回来的片段都讲保养周期，相似度都过了 0.7 的阈值，模型编了一条菜单路径，还在后面标了“[2]”，而片段 2 讲的是保养周期。为什么阈值没拦住？生成后只核对“引用编号有没有越界”，能发现吗？</p>
+<p>阈值只能判断主题像不像，判断不了能不能回答，讲保养周期的片段和问题主题很接近，相似度照样过线。</p>
+<p>只核对编号发现不了，[2] 没有越界。要再核对一项：回答里的型号、数字、菜单名在它引用的片段里找不找得到，这条菜单路径在片段 2 里找不到，就标为可疑。更早一步，生成前逐条判断片段能不能直接回答问题，这些片段都没讲怎么清除，会判“资料不够”。</p>
+<p>对应小节：「幻觉控制与引用标注」</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://quruipeng666.github.io">GDQLF</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://quruipeng666.github.io/2026/12/28/%E4%BA%94%E6%B5%8B/">http://quruipeng666.github.io/2026/12/28/五测/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="http://quruipeng666.github.io" target="_blank">GDDA</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="/img/favicon.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/2026/12/28/RAG%20%E5%8E%9F%E7%90%86%E4%B8%8E%E5%85%A8%E6%B5%81%E7%A8%8B/" title="RAG 原理与全流程"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">RAG 原理与全流程</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/favicon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">GDQLF</div><div class="author-info__description">🐧2338946233@qq.com</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">42</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/QuRuiPeng666"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/%E4%BA%94%E6%B5%8B/" title="五测">五测</a><time datetime="2026-12-27T17:08:24.000Z" title="发表于 2026-12-28 01:08:24">2026-12-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/RAG%20%E5%8E%9F%E7%90%86%E4%B8%8E%E5%85%A8%E6%B5%81%E7%A8%8B/" title="RAG 原理与全流程">RAG 原理与全流程</a><time datetime="2026-12-27T17:06:31.000Z" title="发表于 2026-12-28 01:06:31">2026-12-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/%E5%9B%9B%E6%B5%8B/" title="四测">四测</a><time datetime="2026-12-27T17:03:48.000Z" title="发表于 2026-12-28 01:03:48">2026-12-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/" title="提示词工程">提示词工程</a><time datetime="2026-12-27T17:00:59.000Z" title="发表于 2026-12-28 01:00:59">2026-12-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/28/%E4%B8%89%E6%B5%8B/" title="三测">三测</a><time datetime="2026-12-27T16:58:06.000Z" title="发表于 2026-12-28 00:58:06">2026-12-28</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By GDQLF</div><div class="footer_custom_text">Hi, welcome to my <a target="_blank" rel="noopener" href="https://butterfly.js.org/">blog</a>!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="/js/tw_cn.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"></div><script src="/js/tts-player.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
